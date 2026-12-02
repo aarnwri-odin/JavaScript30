@@ -28,14 +28,30 @@
     // Some and Every Checks
     // Array.prototype.some() // is at least one person 19 or older?
     // Array.prototype.every() // is everyone 19 or older?
+    const current_year = new Date().getFullYear();
+    const adult_year = current_year - 19;
+    const peopleContainsAdult = people.some(person => {
+      return person.year < adult_year;
+    });
+    console.log("peopleContainsAdult: " + peopleContainsAdult);
+    const peopleAreAllAdults = people.every(person => {
+      return person.year < adult_year;
+    });
+    console.log("peopleAreAllAdults: " + peopleAreAllAdults);
 
     // Array.prototype.find()
     // Find is like filter, but instead returns just the one you are looking for
     // find the comment with the ID of 823423
+    let comment = comments.find((obj) => obj.id === 823423);
+    console.log("comment: " + comment);
 
     // Array.prototype.findIndex()
     // Find the comment with this ID
     // delete the comment with the ID of 823423
+    let commentIndex = comments.findIndex((obj) => obj.id === 823423);
+    console.log("commentIndex: " + commentIndex);
+    comments.splice(commentIndex, 1);
+    console.table(comments)
 
   </script>
 </body>
